@@ -7,7 +7,7 @@ A equipe saiu e o app nao roda mais.
 ## Aluno
 
 - Nome: Maria Eduarda Caetana da Silva
-- Matricula: 1250119964
+- Matricula: 1250119964.
 
 ## Como rodar
 
