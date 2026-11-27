@@ -1,14 +1,14 @@
 import { initializeApp } from 'firebase/app';
 import { getFirestore } from 'firebase/firestore';
 
-// Configuracao do Firebase do app
 const firebaseConfig = {
-  apiKey: 'AIzaSyD8kQ3vN7xLp2RtYb5WmC9eHj4sFu6gZa0',
-  authDomain: 'catalogo-produtos-7f3a2.firebaseapp.com',
-  projectId: 'catalogo-produtos-7f3a2',
-  storageBucket: 'catalogo-produtos-7f3a2.firebasestorage.app',
-  messagingSenderId: '418820037615',
-  appId: '1:418820037615:web:3f9a1c7e5b2d4a6c8e0f12',
+  apiKey: 'AIzaSyAmf-tXiVIU2r8XWI7qhFqoqsgAA_IMwl8',
+  authDomain: 'prova-mariaeduarda-devhibrido.firebaseapp.com',
+  projectId: 'prova-mariaeduarda-devhibrido',
+  storageBucket: 'prova-mariaeduarda-devhibrido.firebasestorage.app',
+  messagingSenderId: '914408513229',
+  appId: '1:914408513229:web:8ec022645ecee3e241d384',
+  measurementId: 'G-P459VM3X2G',
 };
 
 const app = initializeApp(firebaseConfig);
