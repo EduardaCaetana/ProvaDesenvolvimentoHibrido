@@ -22,7 +22,17 @@ Depois abra no navegador (tecla `w`), no emulador Android (tecla `a`) ou no Expo
 
 | Arquivo | O que estava errado | Como corrigi |
 |---|---|---|
-| | | |
+## Questao 1 - Defeitos que impediam o app de funcionar
+
+| Arquivo | O que estava errado | Como corrigi |
+
+| `App.js` | Importação de um arquivo inexistente (`./src/screens/ProdutoScreen`), causando erro na compilação e impedindo o aplicativo de abrir. | Alterei o caminho do import para `./src/screens/DetalheScreen`. |
+
+
+| `App.js` | O `<NavigationContainer>` não estava envolvido pelo `FavoritosProvider`, fazendo `useFavoritos()` retornar `null` ao abrir a lista e impedindo o funcionamento e salvamento dos favoritos. | Importei `FavoritosProvider` de `./src/context/FavoritosContext` e envolvi toda a árvore de navegação com `<FavoritosProvider>`. |
+
+
+| `src/screens/ListaScreen.js` | A navegação para a tela de detalhes enviava `{ id: item.id }`, enquanto `DetalheScreen.js` esperava receber `{ produtoId }`, impedindo o carregamento do produto selecionado. | Alterei o parâmetro passado em `navigation.navigate('Detalhe', ...)` para `{ produtoId: item.id }`. |
 
 ## Questao 2 - Avaliacoes no Firebase
 
