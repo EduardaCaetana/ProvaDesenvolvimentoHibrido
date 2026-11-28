@@ -1,12 +1,23 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Platform } from 'react-native';
+import * as SecureStore from 'expo-secure-store';
 
-// Login simplificado: gera o token da sessao e guarda para as proximas chamadas
+let tokenEmMemoria = null;
+
+// Armazena o token com SecureStore no dispositivo movel e apenas em memoria na web (evitando LocalStorage)
 export async function entrar(email) {
   const token = `tok_${email}_${Date.now()}`;
-  await AsyncStorage.setItem('token', token);
+  tokenEmMemoria = token;
+
+  if (Platform.OS !== 'web') {
+    await SecureStore.setItemAsync('token', token);
+  }
+
   return token;
 }
 
 export async function obterToken() {
-  return AsyncStorage.getItem('token');
+  if (Platform.OS !== 'web') {
+    return SecureStore.getItemAsync('token');
+  }
+  return tokenEmMemoria;
 }

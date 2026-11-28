@@ -36,10 +36,18 @@ Depois abra no navegador (tecla `w`), no emulador Android (tecla `a`) ou no Expo
 
 ## Questao 2 - Avaliacoes no Firebase
 
-- ID do meu projeto Firebase:
+- **ID do projeto (Project ID):** `prova-mariaeduarda-devhibrido`
 
 ## Questao 4 - Problemas escondidos
 
 | Arquivo | Problema | Risco | Como corrigi |
 |---|---|---|---|
-| | | | |
+## Questao 4 - Problemas escondidos
+
+| Arquivo | Problema | Risco | Como corrigi |
+
+
+| `src/services/sessao.js` | O token de sessão estava sendo salvo em texto puro no `AsyncStorage` (exposto no `Local Storage` do navegador). | Dados sensíveis de autenticação ficam acessíveis sem criptografia, permitindo sequestro de sessão por scripts maliciosos (XSS) ou acesso local. | Substituí o `AsyncStorage` por `expo-secure-store` nos dispositivos móveis (`Platform.OS !== 'web'`) e armazenamento apenas em memória na web, evitando gravação no `Local Storage`. |
+
+
+| `src/screens/DetalheScreen.js` | O `setInterval` criado dentro do `useEffect` não possuía função de limpeza (`clearInterval`) ao desmontar a tela. | Vazamento de memória e acúmulo de múltiplos temporizadores ativos em segundo plano a cada visita à tela, gerando requisições desnecessárias à API. | Armazenei a referência do temporizador em `const intervalo = setInterval(...)` e adicionei `return () => clearInterval(intervalo);` no cleanup do `useEffect`. |
